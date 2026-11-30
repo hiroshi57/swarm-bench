@@ -1,11 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { simulate, calibrate, rng, DEFAULTS } from '../src/model.mjs';
 import { sweep, verifierSweep, stats } from '../src/bench.mjs';
 import { renderMarkdown, renderHtml } from '../src/report.mjs';
 
-const DEMO = 'C:/Users/hiroshi_takizawa/swarm-board-core/runs/demo3/board.jsonl';
+// 同梱フィクスチャ。絶対パスに依存すると、リポジトリを移動した途端に
+// テストが無言でスキップされる（実際に起きた）ので data/ に置く。
+const DEMO = 'data/mock-board-complete.jsonl';
 
 // ---------- 乱数 ----------
 
@@ -163,7 +165,7 @@ test('calibrate: 空入力では ok:false を返す', () => {
   assert.match(c.reason, /投稿/);
 });
 
-test('calibrate: 実際の board.jsonl からパラメータを推定する', { skip: !existsSync(DEMO) && 'デモボードが無い' }, () => {
+test('calibrate: 完走した board.jsonl からパラメータを推定する', () => {
   const c = calibrate([readFileSync(DEMO, 'utf8')]);
   assert.equal(c.ok, true);
   assert.equal(c.observed.verdicts.pass, 2);
@@ -190,7 +192,7 @@ test('calibrate: verify_result が無ければ pDefect を推定しないと明�
   assert.ok(c.notes.some((n) => n.includes('推定できません')));
 });
 
-test('較正した値を sweep にそのまま渡せる', { skip: !existsSync(DEMO) && 'デモボードが無い' }, () => {
+test('較正した値を sweep にそのまま渡せる', () => {
   const c = calibrate([readFileSync(DEMO, 'utf8')]);
   const r = sweep({ nValues: [1, 8], trials: 4, ...c.suggested });
   assert.equal(r.points.length, 2);

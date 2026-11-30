@@ -212,12 +212,13 @@ node --test "test/*.test.mjs"   # 25 件
 
 | リポジトリ | 役割 |
 |-----------|------|
-| [swarm-board-protocol](https://github.com/hiroshi57/swarm-board-protocol) | 掲示板の仕様と検証器 |
-| [swarm-board-core](https://github.com/hiroshi57/swarm-board-core) | ランナー |
-| [swarm-board-viewer](https://github.com/hiroshi57/swarm-board-viewer) | 1 ファイル HTML ビューア |
-| [swarm-cost-governor](https://github.com/hiroshi57/swarm-cost-governor) | 予算ガード |
-| [swarm-usecase-100](https://github.com/hiroshi57/swarm-usecase-100) | 100 ユースケース（本リポジトリは #99） |
-| `swarm-bench` | **（これ）** 台数と品質・コスト・時間の関係 |
+| [swarm-board-protocol](https://github.com/hiroshi57/swarm-board-protocol) | 掲示板の仕様と検証器。10 の不変条件 |
+| [swarm-board-core](https://github.com/hiroshi57/swarm-board-core) | coordinator / worker / verifier を走らせるランナー |
+| [swarm-board-viewer](https://github.com/hiroshi57/swarm-board-viewer) | 掲示板と関係グラフの 1 ファイル HTML ビューア |
+| [swarm-cost-governor](https://github.com/hiroshi57/swarm-cost-governor) | 台数 × トークンの予算ガード。事前見積もりと自動停止 |
+| `swarm-bench` | **（これ）** 1体 vs 10体 vs 100体。台数と品質・コスト・時間の関係 |
+| [swarm-usecase-100](https://github.com/hiroshi57/swarm-usecase-100) | 社会貢献・経済活動・案件創出の 100 ユースケースと評価 |
+| [llmo-citation-monitor](https://github.com/hiroshi57/llmo-citation-monitor) | 生成AI検索での言及率・引用率の定点観測（#62 の実装） |
 
 ## ライセンス
 
